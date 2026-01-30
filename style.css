@@ -1,0 +1,412 @@
+/* =========================================
+   STYLE.CSS - TEMA CLEAN (BRANCO FIXO)
+   ========================================= */
+
+/* --- Importando Fontes e Ícones --- */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap');
+
+/* --- Variáveis de Cor (TEMA BRANCO) --- */
+:root {
+    --primary: #3994ef;          /* Azul Principal */
+    --primary-hover: #2c7ac9;    /* Azul Hover */
+    
+    --bg-light: #ffffff;         /* Fundo do site: SEMPRE BRANCO */
+    --surface: #f8f9fa;          /* Fundo de seções secundárias (cinza gelo) */
+    --white: #ffffff;            /* Elementos brancos (cards) */
+    
+    --text-dark: #111827;        /* Texto Principal (Preto suave) */
+    --gray: #6b7280;             /* Texto Secundário (Cinza médio) */
+    --border: #e5e7eb;           /* Bordas suaves */
+}
+
+/* NOTA: Removi a detecção de modo escuro para forçar o branco */
+
+/* --- Reset Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Public Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light); /* Agora é #ffffff fixo */
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- Layout Geral --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- Cabeçalho (Header) --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.98); /* Branco quase opaco */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+/* Links de Navegação */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* ESTILO MOBILE (Padrão) */
+.nav-links { display: none; } 
+.desktop-only { display: none; }
+
+.mobile-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu {
+    display: none;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    width: 100%;
+    top: 80px;
+    left: 0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    z-index: 99;
+}
+
+.mobile-menu.active { display: flex; }
+
+.mobile-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding: 60px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.badge {
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background-color: var(--primary);
+}
+
+h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+    font-weight: 900;
+    color: var(--text-dark);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Botões */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover { background-color: var(--surface); }
+
+.hero-image {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    background-color: var(--surface);
+}
+
+/* --- Filtros --- */
+.filters {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+}
+
+.chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none; 
+}
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--surface); /* Fundo cinza claro */
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chip:hover, .chip.active {
+    background-color: var(--text-dark); /* Fica preto */
+    color: white;
+    border-color: var(--text-dark);
+}
+
+/* --- Cards (Estático e Dinâmico) --- */
+.posts-grid, .news-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.card, .news-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover, .news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Sombra suave */
+}
+
+/* Ajuste para imagens que ficam DENTRO do card (news-card) */
+.news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--surface);
+}
+
+/* Ajuste para imagens que ficam COM PADDING (card antigo) */
+.card-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background-color: var(--surface);
+}
+
+.card-content, .news-content {
+    padding: 20px; /* Padding unificado */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+}
+
+.tag, .news-category {
+    color: var(--primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.read-more {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- Newsletter --- */
+.newsletter {
+    background-color: var(--surface); /* Fundo cinza claro */
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 80px;
+    display: grid;
+    gap: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+/* ========================================= */
+/* === RESPONSIVIDADE (Desktop) === */
+/* ========================================= */
+
+@media (min-width: 768px) {
+    .mobile-btn { display: none; }
+    
+    .nav-links { 
+        display: flex; 
+        gap: 40px; 
+        align-items: center;
+    }
+
+    .desktop-only { display: block; }
+    .mobile-menu { display: none !important; }
+
+    .hero { 
+        grid-template-columns: 1.2fr 1fr; 
+        padding: 80px 0;
+    }
+    
+    h1 { font-size: 3.5rem; }
+    .hero-actions { flex-direction: row; }
+
+    .posts-grid, .news-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+
+    .newsletter { 
+        grid-template-columns: 1fr 1fr; 
+        padding: 60px;
+        align-items: center;
+    }
+    .newsletter-form { flex-direction: row; }
+    .newsletter-form input { flex: 1; }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+@media (min-width: 1024px) {
+    .posts-grid, .news-grid { 
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}

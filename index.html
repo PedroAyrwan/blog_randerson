@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Randerson Rodrigues | Gestão Pública</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="#" style="text-decoration: none; color: inherit;">
+                    <span>Randerson Rodrigues</span>
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" id="link-dev">Área Admin</a>
+                <a href="#">Diário</a>
+                <a href="#">Sobre</a>
+                <a href="#">Contato</a>
+            </nav>
+
+            <div class="desktop-only">
+                <button class="btn-primary">Vamos Conversar</button>
+            </div>
+
+            <button id="mobile-menu-btn" class="mobile-btn">
+                <span class="material-symbols-outlined" style="font-size: 30px;">menu</span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#" onclick="document.getElementById('link-dev').click()">Área Admin</a>
+            <a href="#">Diário</a>
+            <a href="#">Projetos</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+            <button class="btn-primary" style="width: 100%;">Vamos Conversar</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">Consultor de Gestão Pública</div>
+                <h1>Olá, Sou Randerson, resolvendo <span style="color: var(--primary);">problemas complexos</span> com dados.</h1>
+                <p class="subtitle">Conectando políticas ambiciosas à implementação no mundo real com estudos de caso comprovados para líderes públicos.</p>
+                
+                <div class="hero-actions">
+                    <button class="btn-primary" style="padding: 15px 30px; font-size: 1rem;">
+                        Ver Estudos de Caso
+                    </button>
+                    <button class="btn-secondary">
+                        Ler o Diário
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-image" style="background-image: url('foto.jpg');"></div>
+        </section>
+
+        <section class="filters">
+            <h2>Insights Selecionados</h2>
+            <div class="chips">
+                <button class="chip active">Todos</button>
+                <button class="chip">Política</button>
+                <button class="chip">Tecnologia</button>
+                <button class="chip">Infraestrutura</button>
+                <button class="chip">Design Urbano</button>
+            </div>
+        </section>
+
+        <section id="lista-noticias" class="news-grid">
+            <div style="text-align: center; padding: 40px; width: 100%; grid-column: 1 / -1;">
+                <span class="material-symbols-outlined" style="vertical-align: middle; animation: spin 1s infinite linear; color: var(--primary);">sync</span>
+                <span style="color: var(--gray); margin-left: 10px;">Carregando publicações...</span>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div>
+                <h2 style="font-size: 2rem; margin-bottom: 15px;">Estudos de Caso na sua caixa de entrada.</h2>
+                <p style="color: var(--gray);">Junte-se a mais de 2.500 líderes que recebem minha análise mensal.</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Digite seu e-mail">
+                <button type="submit" class="btn-primary">Inscrever-se</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <span style="font-size: 1rem; font-weight: 700;">Randerson Rodrigues</span>
+                <span style="font-size: 0.8rem; color: var(--gray); margin-left: 15px;">© 2026. Todos os direitos reservados.</span>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="#" style="color: var(--gray); font-size: 0.9rem;">LinkedIn</a>
+                <a href="#" style="color: var(--gray); font-size: 0.9rem;">Twitter</a>
+                <a href="#" style="color: var(--gray); font-size: 0.9rem;">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</body>
+</html>

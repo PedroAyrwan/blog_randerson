@@ -1,0 +1,357 @@
+/* ============================================================
+   NOTICE.CSS - Estilos do Painel Admin (Tema Branco Fixo)
+   ============================================================ */
+
+/* --- 1. IMPORTAÇÃO DE ÍCONES --- */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* --- 2. LAYOUT --- */
+
+/* Garante que o fundo da página do admin seja branco */
+body {
+    background-color: var(--bg-light, #ffffff);
+    color: var(--text-dark, #111111);
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 80px;
+    font-family: 'Public Sans', sans-serif;
+}
+
+@media (max-width: 900px) {
+    .admin-layout { grid-template-columns: 1fr; }
+}
+
+/* --- EDITOR (ESQUERDA) --- */
+
+.admin-editor-card {
+    background-color: var(--white, #ffffff); /* Usa branco puro */
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Input de Título */
+.admin-title-input {
+    width: 100%;
+    font-size: 1.8rem;
+    font-weight: 800;
+    padding: 25px;
+    border: none;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    outline: none;
+    background: transparent;
+    color: var(--text-dark, #111); /* Texto preto */
+    font-family: inherit;
+}
+
+.admin-title-input::placeholder {
+    color: var(--gray, #ccc);
+}
+
+/* Toolbar */
+.admin-toolbar {
+    background-color: var(--surface, #f9fafb); /* Cinza muito claro */
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-tool-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 6px;
+    color: var(--gray, #666);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.admin-tool-btn:hover {
+    background-color: var(--border, #e5e7eb);
+    color: var(--text-dark, #000);
+}
+
+.admin-tool-btn .material-symbols-outlined {
+    font-size: 20px; 
+}
+
+.admin-separator {
+    width: 1px;
+    height: 24px;
+    background-color: var(--border, #ddd);
+    margin: 0 5px;
+}
+
+/* Área de Texto */
+.admin-textarea {
+    width: 100%;
+    min-height: 500px;
+    padding: 25px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-dark, #333);
+    background: transparent;
+    font-family: inherit;
+}
+
+/* --- SIDEBAR (DIREITA) --- */
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-panel {
+    background-color: var(--white, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.admin-panel h3 {
+    margin: 0 0 15px 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray, #666);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--surface, #eee);
+    padding-bottom: 10px;
+}
+
+.admin-form-group {
+    margin-bottom: 15px;
+}
+
+.admin-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray, #555);
+}
+
+.admin-select, 
+.admin-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    background-color: var(--white, #fff);
+    color: var(--text-dark, #333);
+    outline: none;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.admin-select:focus,
+.admin-input:focus {
+    border-color: var(--primary, #3994ef);
+    box-shadow: 0 0 0 3px rgba(57, 148, 239, 0.1);
+}
+
+/* Botões */
+.admin-btn-full {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+    border: none;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.admin-btn-primary {
+    background-color: var(--primary, #3994ef);
+    color: #fff;
+}
+
+.admin-btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border, #ccc);
+    color: var(--text-dark, #333);
+}
+
+.admin-btn-full:hover { opacity: 0.9; }
+.admin-btn-secondary:hover { background-color: var(--surface, #f9fafb); }
+
+/* Badge */
+.admin-status-badge {
+    background-color: var(--surface, #f0f9ff);
+    color: var(--primary, #0284c7);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;/* ============================================================
+   VIEW.CSS - Estilos da Página de Leitura (Público)
+   ============================================================ */
+
+.article-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Public Sans', sans-serif;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* --- 1. CABEÇALHO DA NOTÍCIA --- */
+
+.article-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.article-header .tag {
+    background: var(--surface, #f3f4f6);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--primary, #3994ef);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+#post-title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem); /* Responsivo: aumenta conforme a tela */
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 20px 0;
+    color: var(--text-dark, #111);
+    letter-spacing: -1px;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--gray, #666);
+    font-size: 0.95rem;
+}
+
+.article-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- 2. IMAGEM DE CAPA --- */
+
+.article-image-container {
+    width: 100%;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    background-color: var(--surface, #f9fafb);
+}
+
+.article-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.article-image:hover {
+    transform: scale(1.02);
+}
+
+/* --- 3. CORPO DO TEXTO (CONTEÚDO DA COLUNA G) --- */
+
+.article-body {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #2d3748; /* Tom de cinza muito escuro para leitura confortável */
+    text-align: left;
+}
+
+/* Espaçamento entre parágrafos criados pelo view.js */
+.article-body p {
+    margin-bottom: 25px;
+}
+
+/* Destaque para citações ou blocos importantes */
+.article-body blockquote {
+    border-left: 4px solid var(--primary);
+    padding-left: 20px;
+    font-style: italic;
+    color: var(--gray);
+    margin: 30px 0;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 600px) {
+    .article-container { margin: 20px auto; }
+    .article-body { font-size: 1.1rem; line-height: 1.7; }
+    .article-meta { flex-direction: column; gap: 8px; }
+}
+
+/* Animação de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 4. ESTADO DE CARREGAMENTO --- */
+#loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+#loading-state p {
+    font-weight: 600;
+    color: var(--gray);
+    margin-top: 10px;
+}
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+}
